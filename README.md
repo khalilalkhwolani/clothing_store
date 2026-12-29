@@ -2,6 +2,10 @@
 
 ShopEase is a mobile shopping demo built with Flutter, GetX and SQLite. Customers can explore clothing, review a cart and follow an order through the app. Separate admin screens manage products and categories.
 
+![ShopEase simulation from the featured catalog through size selection to a two-item shopping cart](docs/previews/shopping-flow.webp)
+
+*UI simulation using the project’s [product photos](assets/images) and sample prices. Explore the [catalog](lib/screens/home_screen.dart), [product options](lib/screens/product_details_screen.dart) and [cart](lib/screens/cart_screen.dart) in Flutter.*
+
 ## Follow an order through the code
 
 | Step | Start here | What to look for |
