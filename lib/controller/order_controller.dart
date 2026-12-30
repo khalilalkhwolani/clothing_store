@@ -18,9 +18,6 @@ class OrderController extends GetxController {
   @override
   Future<void> onInit() async {
     super.onInit();
-    // userId = user.currentUserId;
-    final userId = Get.find<AuthController>().currentUser;
-    // fetchOrders();
   }
 
   Future<void> fetchOrders() async {

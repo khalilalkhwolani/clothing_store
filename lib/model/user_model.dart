@@ -36,7 +36,7 @@ class UserModel {
   // Optional: Override toString for easy printing/debugging
   @override
   String toString() {
-    return 'UserModel{id: $id, username: ${username ?? ''}, email: ${email ?? ''},role":$role??'
+    return 'UserModel{id: $id, username: $username, email: $email,role":$role??'
         '}';
   }
 }

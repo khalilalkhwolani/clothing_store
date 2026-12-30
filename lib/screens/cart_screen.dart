@@ -68,7 +68,7 @@ class CartScreen extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        item.product.name ?? 'منتج',
+                        item.product.name,
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
@@ -95,7 +95,7 @@ class CartScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      "\$${item.product.price.toStringAsFixed(2) ?? '0.00'}",
+                      "\$${item.product.price.toStringAsFixed(2)}",
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -195,10 +195,7 @@ class CartScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double subtotel = cartController.totalPrice;
     final double shipping = 10.0;
-    final double tax = subtotel * 0.05;
-    final double total = subtotel + shipping + tax;
 
     return Scaffold(
       backgroundColor: AppTheme.backgroundColor,
