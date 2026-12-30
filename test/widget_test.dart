@@ -1,30 +1,23 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:myprojectshop/main.dart';
+import 'package:myprojectshop/model/cart_item_model.dart';
+import 'package:myprojectshop/model/product_model.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  final product = Product(id: 7, name: 'Shirt', price: 12.50, stock: 4);
+  final item = CartItem(id: 2, userId: 1, productId: 7, quantity: 2, product: product);
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  test('changing quantity recalculates the line total without altering the original', () {
+    final updated = item.copyWith(quantity: 3);
+    expect(updated.totalPrice, 37.50);
+    expect(item.totalPrice, 25.00);
+    expect(updated.productId, item.productId);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  test('restoring a saved line preserves product, owner and subtotal', () {
+    final restored = CartItem.fromMap(item.toMap());
+    expect(restored.userId, 1);
+    expect(restored.product.name, 'Shirt');
+    expect(restored.quantity, 2);
+    expect(restored.totalPrice, 25.00);
   });
 }
